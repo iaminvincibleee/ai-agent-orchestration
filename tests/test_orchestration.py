@@ -9,10 +9,11 @@ def test_single_agent_returns_grounded_answer_and_sources():
     assert "retrieves external evidence" in result["answer"]
 
 
-def test_multi_agent_reports_bounded_handoffs():
+def test_multi_agent_hands_off_through_three_roles():
     result = run_multi_agent("What are the trade-offs of multi-agent systems?")
     assert result["mode"] == "multi"
     assert result["handoffs"] == 2
+    assert result["trace"] == ["researcher", "analyst", "reviewer"]
     assert result["sources"]
 
 

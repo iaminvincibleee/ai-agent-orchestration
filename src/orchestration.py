@@ -16,9 +16,14 @@ NOTES = (
     Note("notes/workflows.md", "A deterministic workflow is often preferable when the task has known steps and does not need adaptive tool selection."),
 )
 
+_STOPWORDS = {
+    "a", "and", "are", "as", "at", "but", "by", "can", "does", "for", "how",
+    "in", "is", "it", "not", "of", "on", "or", "that", "the", "this", "to", "what", "when",
+}
+
 
 def _terms(text: str) -> set[str]:
-    return set(re.findall(r"[a-z0-9]+", text.lower())) - {"what", "are", "the", "of", "and", "is", "a", "to", "in", "for"}
+    return set(re.findall(r"[a-z0-9]+", text.lower())) - _STOPWORDS
 
 
 def retrieve(query: str, limit: int = 2) -> list[Note]:
